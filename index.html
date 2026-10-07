@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay M | Embedded Systems & AI Engineer</title>
+<meta name="description" content="Portfolio of Sanjay M, ECE graduate in embedded systems, automotive electronics and AI integration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme tokens ---------- */
+:root{
+  --bg:#ffffff; --bg-soft:#f4f7fa; --surface:#ffffff; --text:#101828; --muted:#566274;
+  --line:#d9e0e8; --accent:#0a6cff; --accent-2:#0a9e8f; --glow:rgba(10,108,255,.22);
+  --dot:rgba(16,24,40,.16); --grid:transparent; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --font:'Space Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#050912; --bg-soft:#0a1220; --surface:#0b1526; --text:#e6f1ff; --muted:#8aa0bd;
+  --line:#16304f; --accent:#22e4ff; --accent-2:#3d7bff; --glow:rgba(34,228,255,.35);
+  --dot:transparent; --grid:rgba(34,228,255,.09); --shadow:0 0 0 1px rgba(34,228,255,.06);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;
+  transition:background .4s,color .4s;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* Light: matrix-dot texture. Dark: cyber grid. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px,44px 44px,44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 30%,transparent 95%);
+          mask-image:radial-gradient(ellipse at 50% 20%,#000 30%,transparent 95%)}
+:root[data-theme="dark"] body::before{
+  background-image:radial-gradient(circle at 80% 0%,rgba(61,123,255,.18),transparent 45%),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:auto,44px 44px,44px 44px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+section{padding:96px 0}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin:0 0 40px;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.mono{font-family:var(--mono)}
+
+/* ---------- Nav ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--mono);font-weight:600;color:var(--accent)}
+.links{display:flex;gap:26px;align-items:center}
+.links a.nl{font-size:.92rem;color:var(--muted);position:relative;transition:color .25s}
+.links a.nl::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--accent);transition:width .3s}
+.links a.nl:hover{color:var(--text)} .links a.nl:hover::after{width:100%}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:600 .85rem var(--mono);color:var(--text);
+  background:var(--surface);border:1.5px solid var(--accent);border-radius:999px;padding:7px 14px 7px 8px;
+  transition:box-shadow .3s,transform .2s}
+.toggle:hover{box-shadow:0 0 18px var(--glow);transform:translateY(-1px)}
+.toggle .knob{width:22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:.8rem;color:#fff}
+:root[data-theme="dark"] .toggle .knob{color:#04202a}
+
+/* ---------- Hero ---------- */
+.hero{padding:110px 0 80px;min-height:calc(100svh - 64px);display:flex;align-items:center}
+.hero h1{font-size:clamp(3rem,10vw,6.5rem);line-height:1;margin:0 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--accent)}
+.terminal{font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.25rem);background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:14px 18px;display:inline-block;max-width:100%;box-shadow:var(--shadow)}
+.terminal .p{color:var(--accent-2)} .caret{display:inline-block;width:.6ch;height:1.1em;background:var(--accent);
+  vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:60ch;color:var(--muted);font-size:1.1rem;margin:26px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:12px 24px;border-radius:8px;font-weight:600;border:1.5px solid var(--accent);
+  transition:transform .2s,box-shadow .3s,background .25s,color .25s}
+.btn.primary{background:var(--accent);color:#fff} :root[data-theme="dark"] .btn.primary{color:#04202a}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px var(--glow)}
+.btn.ghost:hover{background:var(--accent);color:#fff} :root[data-theme="dark"] .btn.ghost:hover{color:#04202a}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.about p{margin:0 0 16px;color:var(--muted)}
+.facts{list-style:none;margin:0;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.facts li:last-child{border:0} .facts b{color:var(--muted);font-weight:500}
+
+/* ---------- Skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.group{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface)}
+.group h3{margin:0 0 14px;font:600 .95rem var(--mono);color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:.82rem var(--mono);padding:5px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg-soft);
+  transition:border-color .2s,box-shadow .2s,transform .2s}
+.chip:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow);transform:translateY(-2px)}
+
+/* ---------- Projects ---------- */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.card{position:relative;border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--surface);box-shadow:var(--shadow);
+  transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 40px var(--glow)}
+.card .when{font:.8rem var(--mono);color:var(--accent-2)}
+.card h3{margin:6px 0 12px;font-size:1.25rem;letter-spacing:-.01em}
+.card ul{margin:0 0 18px;padding-left:18px;color:var(--muted)} .card li{margin-bottom:4px}
+
+/* ---------- Timeline ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.tl{border-left:2px solid var(--line);padding-left:24px;margin:0 0 28px}
+.tl .item{position:relative;padding-bottom:22px}
+.tl .item::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);transition:box-shadow .3s}
+.tl .item:hover::before{box-shadow:0 0 12px var(--accent)}
+.tl .d{font:.8rem var(--mono);color:var(--accent-2)} .tl h4{margin:2px 0;font-size:1.05rem} .tl p{margin:0;color:var(--muted);font-size:.95rem}
+.certs{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- Marks ---------- */
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px}
+.mark{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface);transition:transform .3s,border-color .3s,box-shadow .3s}
+.mark:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 22px var(--glow)}
+.mark .lvl{font:.8rem var(--mono);color:var(--accent-2)}
+.mark h3{margin:4px 0 2px;font-size:1.05rem}
+.mark .src{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.mark .score{font:600 1.9rem var(--mono);color:var(--accent);letter-spacing:-.03em;line-height:1.1}
+.mark .sub{display:block;margin-top:6px;font:.82rem var(--mono);color:var(--muted)}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.c{display:block;border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface);transition:all .3s}
+.c small{display:block;color:var(--muted);font-family:var(--mono);margin-bottom:4px}
+.c strong{word-break:break-word}
+.c:hover{border-color:var(--accent);box-shadow:0 0 22px var(--glow);transform:translateY(-3px)}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font:.85rem var(--mono)}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:820px){
+  .about,.two{grid-template-columns:1fr}
+  .links a.nl{display:none}
+  section{padding:72px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">sanjay@embedded:~$</a>
+    <nav class="links" aria-label="Primary">
+      <a class="nl" href="#about">About</a>
+      <a class="nl" href="#skills">Skills</a>
+      <a class="nl" href="#projects">Projects</a>
+      <a class="nl" href="#journey">Journey</a>
+      <a class="nl" href="#marks">Marks</a>
+      <a class="nl" href="#contact">Contact</a>
+      <button class="toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <span class="knob" id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Sanjay <span>M</span></h1>
+      <div class="terminal" aria-live="polite"><span class="p">&gt;</span> <span id="typed"></span><span class="caret"></span></div>
+      <p class="lead">Electronics and Communication engineer building smarter embedded systems for vehicles and drones, and a certified ECU tuner who adds AI to hardware that was never designed for it.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="reveal">About</h2>
+      <div class="about">
+        <div class="reveal">
+          <p>I'm a B.E. graduate in Electronics and Communication Engineering with a drive to keep learning. My focus is automotive electronics: how ECUs sense, decide and act, and how intelligence can be added to traditional embedded systems.</p>
+          <p>I hold a certification in ECU tuning and remapping, and my work ranges from CAN-connected simulations in Docker to 2.4 GHz drone controllers and retrofit headlight electronics.</p>
+        </div>
+        <ul class="facts reveal" style="--d:.15s">
+          <li><b>Focus</b><span>Embedded + AI</span></li>
+          <li><b>Domain</b><span>Automotive electronics</span></li>
+          <li><b>Certified</b><span>ECU tuning &amp; remapping</span></li>
+          <li><b>Based in</b><span>Salem, Tamil Nadu</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2 class="reveal">Core skills</h2>
+      <div class="skills">
+        <div class="group reveal"><h3>Languages</h3><div class="chips">
+          <span class="chip">Embedded C</span><span class="chip">Advanced C++</span><span class="chip">Assembly</span><span class="chip">HTML/CSS</span></div></div>
+        <div class="group reveal" style="--d:.08s"><h3>Hardware</h3><div class="chips">
+          <span class="chip">Arduino</span><span class="chip">ESP32</span><span class="chip">STM32</span><span class="chip">Raspberry Pi</span><span class="chip">ECU</span></div></div>
+        <div class="group reveal" style="--d:.16s"><h3>Protocols</h3><div class="chips">
+          <span class="chip">SPI</span><span class="chip">UART</span><span class="chip">CAN</span><span class="chip">BLE</span></div></div>
+        <div class="group reveal" style="--d:.24s"><h3>Tools</h3><div class="chips">
+          <span class="chip">Docker</span><span class="chip">Matlab</span><span class="chip">VS Code</span><span class="chip">Arduino IDE</span><span class="chip">ReynICE Tuner Studio</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2 class="reveal">Projects</h2>
+      <div class="projects">
+        <article class="card reveal">
+          <span class="when">July 2026 – present</span>
+          <h3>ECU Smart Anti-Glare Headlight Controller</h3>
+          <ul>
+            <li>Lowers headlamp intensity for two driving modes: City and Highway.</li>
+            <li>Controls the headlamp directly, so it works with aftermarket kits.</li>
+            <li>Plug-and-play retrofit device.</li>
+          </ul>
+          <div class="chips"><span class="chip">ECU</span><span class="chip">Embedded C</span><span class="chip">Retrofit</span></div>
+        </article>
+        <article class="card reveal" style="--d:.1s">
+          <span class="when">Jan 2026 – May 2026</span>
+          <h3>ECU Simulation &amp; Diagnostic Monitoring System</h3>
+          <ul>
+            <li>Whole system containerised in Docker for maximum compatibility.</li>
+            <li>Senses engine temperature and vehicle speed.</li>
+            <li>LED intensity varies with vehicle speed.</li>
+          </ul>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">Simulation</span><span class="chip">Diagnostics</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="when">Jan 2025 – May 2025</span>
+          <h3>6-Channel Drone Remote Control Transmitter</h3>
+          <ul>
+            <li>Six-channel transceiver with 1 km range, built on Arduino Nano.</li>
+            <li>NRF24L01 module for better efficiency.</li>
+            <li>Runs on the 2.4 GHz ISM band for compatibility.</li>
+          </ul>
+          <div class="chips"><span class="chip">Arduino Nano</span><span class="chip">NRF24L01</span><span class="chip">2.4 GHz</span></div>
+        </article>
+        <article class="card reveal" style="--d:.1s">
+          <span class="when">July 2025 – Nov 2025</span>
+          <h3>Highway Assist: Image Text-to-Speech</h3>
+          <ul>
+            <li>Camera images are converted to speech in Matlab.</li>
+            <li>Processing completes in under 2 seconds.</li>
+          </ul>
+          <div class="chips"><span class="chip">Matlab</span><span class="chip">Image processing</span><span class="chip">TTS</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="wrap">
+      <h2 class="reveal">Education &amp; achievements</h2>
+      <div class="two">
+        <div class="reveal">
+          <div class="tl">
+            <div class="item"><span class="d">2023 – present</span><h4>B.E. Electronics &amp; Communication Engineering</h4><p>Mepco Schlenk Engineering College, Sivakasi</p></div>
+          </div>
+          <div class="certs">
+            <span class="chip">ECU Tuning &amp; Remapping</span><span class="chip">Digital Design with Verilog</span>
+            <span class="chip">Fundamentals of AI</span><span class="chip">Industry 4.0 &amp; IIoT</span>
+            <span class="chip">C Training, IIT Bombay</span><span class="chip">Digital SoC Design Verification</span>
+          </div>
+        </div>
+        <div class="tl reveal" style="--d:.12s">
+          <div class="item"><span class="d">Apr 13, 2026</span><h4>Swarm-intelligence UAV path planning</h4><p>Showcased an adaptive path planning algorithm at the 10th National Techno Exhibition, Bangalore.</p></div>
+          <div class="item"><span class="d">Mar 21, 2025</span><h4>Digital Twin Technology in Automobile</h4><p>Presented a paper at Francis Xavier Engineering College, Tirunelveli.</p></div>
+          <div class="item"><span class="d">Sept 21, 2024</span><h4>Handling of Digital Twin Technology</h4><p>Paper presentation at Tek Cluster 24, Kongunadu College of Engineering and Technology.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="marks">
+    <div class="wrap">
+      <h2 class="reveal">Academic record</h2>
+      <div class="marks">
+        <div class="mark reveal">
+          <span class="lvl">2023 – present</span>
+          <h3>B.E. ECE</h3>
+          <p class="src">Mepco Schlenk Engineering College</p>
+          <div class="score">7.07 CGPA</div>
+          <span class="sub">Latest semester GPA: 7.894</span>
+        </div>
+        <div class="mark reveal" style="--d:.08s">
+          <span class="lvl">2023</span>
+          <h3>HSC (CBSE)</h3>
+          <p class="src">Glazebrooke Public School, Salem</p>
+          <div class="score">76.2%</div>
+        </div>
+        <div class="mark reveal" style="--d:.16s">
+          <span class="lvl">2021</span>
+          <h3>SSLC (CBSE)</h3>
+          <p class="src">Glazebrooke Public School, Salem</p>
+          <div class="score">85.6%</div>
+        </div>
+        <div class="mark reveal" style="--d:.24s">
+          <span class="lvl">2023</span>
+          <h3>JEE Main</h3>
+          <p class="src">B.E / B.Tech</p>
+          <div class="score">76.06 %ile</div>
+          <span class="sub">B.Planning: 88.15 percentile</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="reveal">Contact</h2>
+      <div class="contact">
+        <a class="c reveal" href="mailto:sanjaymahesh16@gmail.com"><small>Email</small><strong>sanjaymahesh16@gmail.com</strong></a>
+        <a class="c reveal" style="--d:.08s" href="tel:+918608331298"><small>Phone</small><strong>+91 86083 31298</strong></a>
+        <a class="c reveal" style="--d:.16s" href="https://linkedin.com/in/sanjaymahesh" target="_blank" rel="noopener"><small>LinkedIn</small><strong>linkedin.com/in/sanjaymahesh</strong></a>
+        <div class="c reveal" style="--d:.24s"><small>Location</small><strong>Salem, Tamil Nadu</strong></div>
+      </div>
+      <div class="cta reveal" style="margin-top:36px">
+        <a class="btn primary" href="Sanjay_M_Resume.pdf" download="Sanjay_M_Resume.pdf">Download resume (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Sanjay M</footer>
+
+<script>
+(() => {
+  /* ---- Theme switcher: saved choice > system preference ---- */
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  const prefersDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    icon.textContent = t === 'dark' ? '☀' : '☾';
+    label.textContent = t === 'dark' ? 'Light' : 'Dark';
+    btn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' mode');
+  }
+  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  /* ---- Terminal typing effect ---- */
+  const el = document.getElementById('typed');
+  const lines = [
+    'Embedded Systems & AI Integration',
+    'Automotive Electronics Enthusiast',
+    'Certified ECU Tuner',
+    'CAN | UART | SPI | BLE'
+  ];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = lines[0];
+  } else {
+    let li = 0, ci = 0, deleting = false;
+    (function tick() {
+      const word = lines[li];
+      ci += deleting ? -1 : 1;
+      el.textContent = word.slice(0, ci);
+      let delay = deleting ? 35 : 70;
+      if (!deleting && ci === word.length) { deleting = true; delay = 1600; }
+      else if (deleting && ci === 0) { deleting = false; li = (li + 1) % lines.length; delay = 400; }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  /* ---- Fade-up reveal on scroll ---- */
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(i => io.observe(i));
+  } else {
+    items.forEach(i => i.classList.add('in'));
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
